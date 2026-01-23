@@ -12,9 +12,46 @@
     <a href="../index.html" style="color:white;">⬅ Volver</a>
   </header>
 
-  <main style="padding:20px;">
-    <p>Aquí irá el sistema de entrada y salida de equipos.</p>
-  </main>
+  <main class="container">
+
+  <h2>Entrada de Equipo</h2>
+
+  <form id="formReparacion" class="form">
+
+    <input type="text" id="cliente" placeholder="Nombre del cliente" required>
+    <input type="text" id="telefono" placeholder="Teléfono" required>
+
+    <input type="text" id="marca" placeholder="Marca (Samsung, Apple...)" required>
+    <input type="text" id="modelo" placeholder="Modelo" required>
+    <input type="text" id="imei" placeholder="IMEI (opcional)">
+
+    <textarea id="falla" placeholder="Falla reportada" required></textarea>
+
+    <input type="number" id="costo" placeholder="Costo estimado" required>
+
+    <button type="submit">Registrar equipo</button>
+
+  </form>
+
+  <h2>Equipos en reparación</h2>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Equipo</th>
+        <th>Falla</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="listaReparaciones"></tbody>
+  </table>
+
+</main>
+
+<script type="module" src="../js/reparaciones.js"></script>
+
 
 </body>
 </html>

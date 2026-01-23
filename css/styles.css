@@ -59,3 +59,48 @@ body {
   background: #e5e7eb;
   font-size: 14px;
 }
+
+.container {
+  padding: 20px;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  max-width: 500px;
+  margin-bottom: 30px;
+}
+
+.form input,
+.form textarea,
+.form button {
+  padding: 10px;
+  font-size: 16px;
+}
+
+.form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.form button:hover {
+  background: #1e40af;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.tabla th {
+  background: #e5e7eb;
+}
