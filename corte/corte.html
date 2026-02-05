@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Corte del Día</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>💰 Corte del Día</h1>
+    <a href="/index.html" style="color:white">← Volver</a>
+  </div>
+
+  <div class="container">
+
+    <h2 id="fecha"></h2>
+
+    <p><strong>Total vendido:</strong> $<span id="totalDia">0</span></p>
+    <p><strong>Número de ventas:</strong> <span id="numVentas">0</span></p>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Productos</th>
+          <th>Total</th>
+          <th>Ticket</th>
+        </tr>
+      </thead>
+      <tbody id="listaCorte"></tbody>
+    </table>
+
+  </div>
+
+  <script type="module" src="/corte/corte.js"></script>
+</body>
+</html>

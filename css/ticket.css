@@ -1,0 +1,47 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+
+.ticket {
+  width: 300px;
+  background: white;
+  padding: 15px;
+  margin: 20px auto;
+  border: 1px dashed #000;
+}
+
+h2, h3 {
+  text-align: center;
+  margin: 5px 0;
+}
+
+p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.line {
+  border-top: 1px dashed #000;
+  margin: 8px 0;
+}
+
+button {
+  width: 300px;
+  margin: 10px auto;
+  display: block;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+@media print {
+  button {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+}

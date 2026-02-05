@@ -1,4 +1,4 @@
-import { db } from "./firebase.js";
+import { db } from "../js/firebase.js";
 import {
   collection,
   addDoc,
@@ -53,12 +53,16 @@ async function cargarReparaciones() {
       acciones = `<button onclick="cambiarEstado('${docu.id}','reparado')">Reparado</button>`;
     } 
     else if (r.estado === "reparado") {
-      acciones = `
-        <button onclick="entregarEquipo('${docu.id}')">
-          Entregar
-        </button>
-      `;
-    } 
+  acciones = `
+    <button onclick="entregarEquipo('${docu.id}')">
+      Entregar
+    </button>
+    <button onclick="abrirTicket('${docu.id}')">
+      🧾 Ticket
+    </button>
+  `;
+}
+
     else {
       acciones = "✔ Entregado";
     }
@@ -99,3 +103,10 @@ window.entregarEquipo = async (id) => {
 };
 
 cargarReparaciones();
+
+window.abrirTicket = (id) => {
+  window.open(
+    `../tickets/reparaciones/ticket.html?id=${id}`,
+    "_blank"
+  );
+};

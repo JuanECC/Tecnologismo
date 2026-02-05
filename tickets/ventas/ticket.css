@@ -1,0 +1,48 @@
+body {
+  font-family: monospace;
+  background: white;
+  margin: 0;
+  padding: 0;
+}
+
+.ticket {
+  width: 280px;
+  margin: auto;
+  padding: 10px;
+  color: #000;
+}
+
+h1 {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+p {
+  font-size: 12px;
+  margin: 3px 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed #000;
+  margin: 8px 0;
+}
+
+.producto {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.total {
+  font-weight: bold;
+  text-align: right;
+  margin-top: 5px;
+}
+
+.gracias {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 11px;
+}

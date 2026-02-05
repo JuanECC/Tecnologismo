@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>📦 Inventario</h1>
+    <p>Gestión de productos y stock</p>
+    <a href="/index.html" style="color:white;">⬅ Volver</a>
+  </header>
+
+  <!-- CONTENEDOR -->
+  <main class="container">
+
+    <!-- FORMULARIO -->
+    <form id="formInventario">
+      <input
+        type="text"
+        id="nombre"
+        placeholder="Nombre del producto"
+        required
+      >
+
+      <input
+        type="text"
+        id="categoria"
+        placeholder="Categoría (cargadores, fundas, etc)"
+        required
+      >
+
+      <input
+        type="number"
+        id="precioCompra"
+        placeholder="Precio de compra"
+        min="0"
+        required
+      >
+
+      <input
+        type="number"
+        id="precioVenta"
+        placeholder="Precio de venta"
+        min="0"
+        required
+      >
+
+      <input
+        type="number"
+        id="stock"
+        placeholder="Stock inicial"
+        min="0"
+        required
+      >
+
+      <button type="submit">➕ Agregar producto</button>
+    </form>
+
+    <hr>
+
+    <!-- TABLA -->
+    <table class="tabla" width="100%">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Compra</th>
+          <th>Venta</th>
+          <th>Stock</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody id="listaInventario">
+        <!-- JS llena esto -->
+      </tbody>
+    </table>
+
+  </main>
+
+  <!-- JS -->
+  <script type="module" src="inventario.js"></script>
+</body>
+</html>

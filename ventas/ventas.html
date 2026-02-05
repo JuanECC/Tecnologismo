@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ventas</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>🛒 Ventas</h1>
+    <p>Registro de ventas y control de inventario</p>
+    <a href="/index.html" style="color:white;"> Volver al inicio</a>
+  </header>
+
+  <!-- CONTENEDOR -->
+  <div class="container">
+
+    <!-- FORMULARIO VENTA -->
+    <form class="form" id="formVenta">
+      <select id="productoSelect" required>
+        <option value="">Selecciona producto</option>
+      </select>
+
+      <input type="number" id="cantidad" min="1" placeholder="Cantidad" required>
+
+      <button type="button" id="btnAgregar">
+        ➕ Agregar al carrito
+      </button>
+    </form>
+
+    <!-- TABLA CARRITO -->
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody id="carrito">
+        <!-- JS -->
+      </tbody>
+    </table>
+
+    <h2>Total: $<span id="total">0</span></h2>
+
+    <button id="btnFinalizar">💾 Finalizar venta</button>
+
+
+  </div>
+
+  <script type="module" src="/ventas/ventas.js"></script>
+</body>
+</html>
