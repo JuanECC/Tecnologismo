@@ -1,0 +1,35 @@
+body {
+  font-family: monospace;
+  background: white;
+}
+
+.ticket {
+  width: 280px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed black;
+}
+
+p {
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.gracias {
+  text-align: center;
+  margin-top: 10px;
+}
+
+@media print {
+  body {
+    margin: 0;
+  }
+}
