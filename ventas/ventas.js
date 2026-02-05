@@ -1,11 +1,12 @@
 import { db } from "../js/firebase.js";
+import { obtenerDiaActual } from "../js/sistema.js";
 import {
   collection,
   getDocs,
   addDoc,
   updateDoc,
   doc,
-  Timestamp
+  Timestamp,
 } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
 /* =========================
@@ -31,8 +32,7 @@ async function cargarProductos() {
   const querySnapshot = await getDocs(collection(db, "inventario"));
 
   inventario = [];
-  productoSelect.innerHTML =
-    `<option value="">Selecciona producto</option>`;
+  productoSelect.innerHTML = `<option value="">Selecciona producto</option>`;
 
   querySnapshot.forEach((docu) => {
     const p = docu.data();
@@ -40,7 +40,7 @@ async function cargarProductos() {
     if (p.activo && p.stock > 0) {
       inventario.push({
         id: docu.id,
-        ...p
+        ...p,
       });
 
       productoSelect.innerHTML += `
@@ -64,10 +64,10 @@ btnAgregar.addEventListener("click", () => {
     return;
   }
 
-  const producto = inventario.find(p => p.id === productoId);
+  const producto = inventario.find((p) => p.id === productoId);
   if (!producto) return;
 
-  const enCarrito = carrito.find(p => p.id === productoId);
+  const enCarrito = carrito.find((p) => p.id === productoId);
   const cantidadTotal = (enCarrito?.cantidad || 0) + cantidad;
 
   if (cantidadTotal > producto.stock) {
@@ -77,15 +77,14 @@ btnAgregar.addEventListener("click", () => {
 
   if (enCarrito) {
     enCarrito.cantidad += cantidad;
-    enCarrito.subtotal =
-      enCarrito.cantidad * enCarrito.precio_venta;
+    enCarrito.subtotal = enCarrito.cantidad * enCarrito.precio_venta;
   } else {
     carrito.push({
       id: producto.id,
       nombre: producto.nombre,
       precio_venta: producto.precio_venta,
       cantidad,
-      subtotal: cantidad * producto.precio_venta
+      subtotal: cantidad * producto.precio_venta,
     });
   }
 
@@ -142,10 +141,13 @@ btnFinalizar.addEventListener("click", async () => {
     /* =========================
        GUARDAR VENTA
     ========================= */
+    const diaActual = await obtenerDiaActual();
+
     const ventaRef = await addDoc(collection(db, "ventas"), {
-      fecha: Timestamp.now(),
+      dia: diaActual, // 🔴 CLAVE
+      fecha: Timestamp.now(), // hora exacta
       total: Number(totalSpan.textContent),
-      productos: carrito
+      productos: carrito,
     });
 
     /* =========================
@@ -153,10 +155,10 @@ btnFinalizar.addEventListener("click", async () => {
     ========================= */
     for (const item of carrito) {
       const ref = doc(db, "inventario", item.id);
-      const producto = inventario.find(p => p.id === item.id);
+      const producto = inventario.find((p) => p.id === item.id);
 
       await updateDoc(ref, {
-        stock: producto.stock - item.cantidad
+        stock: producto.stock - item.cantidad,
       });
     }
 
@@ -171,13 +173,9 @@ btnFinalizar.addEventListener("click", async () => {
     /* =========================
        ABRIR TICKET
     ========================= */
-    window.open(
-      `/tickets/ventas/ticket.html?id=${ventaRef.id}`,
-      "_blank"
-    );
+    window.open(`/tickets/ventas/ticket.html?id=${ventaRef.id}`, "_blank");
 
     alert("✅ Venta realizada correctamente");
-
   } catch (error) {
     console.error(error);
     alert("❌ Error al finalizar venta");
